@@ -1,8 +1,7 @@
 import pandas as pd
-import numpy as np
 import random
 import logging
-from typing import Dict, List, Tuple
+from typing import Dict
 from crypto_momentum.signal_generator import SignalGenerator
 from crypto_momentum.backtester import Backtester
 

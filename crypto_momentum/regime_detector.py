@@ -55,12 +55,6 @@ class MarketRegimeDetector:
         bear_cluster = sorted_by_return.index[0]
         bull_cluster = sorted_by_return.index[-1]
 
-        # Find the remaining cluster (likely chop/ranging)
-        remaining_clusters = [
-            c for c in cluster_stats.index if c not in (bear_cluster, bull_cluster)
-        ]
-        chop_cluster = remaining_clusters[0] if remaining_clusters else bear_cluster
-
         # Refine labels based on volatility
         labels = {}
         for cluster in cluster_stats.index:

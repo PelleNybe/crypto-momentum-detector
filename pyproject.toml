@@ -1,0 +1,13 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+target-version = ["py311", "py312", "py313", "py314"]
+
+[tool.ruff]
+target-version = "py311"
+exclude = [".venv", ".git", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

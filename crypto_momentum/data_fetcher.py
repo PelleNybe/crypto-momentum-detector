@@ -5,8 +5,7 @@ import numpy as np
 import logging
 import os
 import hashlib
-import time
-from datetime import datetime, timedelta
+from datetime import datetime
 from crypto_momentum.mtf_utils import get_htf_interval, get_htf_period
 
 logging.basicConfig(

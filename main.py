@@ -1,28 +1,23 @@
-import yfinance as yf
-
-yf.set_tz_cache_location(".yfinance_tz_cache")
-
 import argparse
-import sys
-import math
+import concurrent.futures
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from rich.console import Console
-from rich.table import Table
-from rich.panel import Panel
-from rich.text import Text
-from rich import box
-from rich.progress import Progress, SpinnerColumn, TextColumn
-from rich.live import Live
-from rich.layout import Layout
 import pandas as pd
+from rich import box
+from rich.console import Console
+from rich.layout import Layout
+from rich.live import Live
+from rich.panel import Panel
+from rich.table import Table
+import yfinance as yf
 
-
+from crypto_momentum.backtester import Backtester
 from crypto_momentum.data_fetcher import DataFetcher
 from crypto_momentum.indicators import MomentumIndicators
 from crypto_momentum.signal_generator import SignalGenerator
-from crypto_momentum.backtester import Backtester
-from crypto_momentum.ai_predictor import AIPredictor
+
+yf.set_tz_cache_location(".yfinance_tz_cache")
 
 console = Console(record=True, width=120)
 
@@ -54,8 +49,6 @@ def format_ai_confidence(val):
 def process_ticker(
     ticker, period, interval, use_mtf, run_backtest, run_wfo=False, run_ga=False
 ):
-    import concurrent.futures
-
     fetcher = DataFetcher(ticker_symbol=ticker)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
@@ -154,8 +147,6 @@ def main():
 
     args = parser.parse_args()
 
-    import re
-
     valid_tickers = []
     for t in args.tickers:
         if re.match(r"^[A-Za-z0-9\-]+$", t):
@@ -168,8 +159,6 @@ def main():
     if not args.tickers:
         console.print("[red]Error: No valid tickers provided. Exiting.[/red]")
         return
-
-    import time
 
     start_time = time.time()
 
@@ -195,7 +184,7 @@ def main():
 
     results = []
 
-    with Live(layout, refresh_per_second=4, console=console) as live:
+    with Live(layout, refresh_per_second=4, console=console):
         with ThreadPoolExecutor(max_workers=min(10, len(args.tickers))) as executor:
             futures = {
                 executor.submit(
@@ -212,8 +201,6 @@ def main():
             }
 
             # Create a progress table while loading
-            import concurrent.futures
-
             for future in concurrent.futures.as_completed(futures):
                 res = future.result()
                 results.append(res)
@@ -225,7 +212,6 @@ def main():
     valid_results = [r for r in results if "error" not in r and "returns_series" in r]
     if len(valid_results) > 1:
         from crypto_momentum.portfolio_manager import MPTAllocator
-        import pandas as pd
 
         returns_dict = {
             r["ticker"]: r["returns_series"][
@@ -266,7 +252,7 @@ def main():
 
         console.save_svg("docs/assets/ui_default.svg", title="NeonPulse UI")
         console.print(
-            f"[bold green]✓[/bold green] Saved terminal output to docs/assets/ui_default.svg"
+            "[bold green]✓[/bold green] Saved terminal output to docs/assets/ui_default.svg"
         )
 
     if args.export:
@@ -447,8 +433,6 @@ def generate_table(results, args):
             row.extend(["N/A", "N/A", "N/A"])
 
         table.add_row(*row)
-    return table
-
     return table
 
 

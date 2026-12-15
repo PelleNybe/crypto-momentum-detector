@@ -1,6 +1,3 @@
-import pandas as pd
-
-
 def get_htf_interval(interval: str) -> str:
     mapping = {
         "1m": "5m",

@@ -6,7 +6,7 @@
 
 <br/>
 
-[![Tests](https://img.shields.io/github/actions/workflow/status/PelleNybe/crypto-momentum-detector/tests.yml?branch=main&label=tests&style=for-the-badge&logo=github&color=blue)](https://github.com/PelleNybe/crypto-momentum-detector/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/PelleNybe/crypto-momentum-detector/ci.yml?branch=main&label=CI&style=for-the-badge&logo=github&color=blue)](https://github.com/PelleNybe/crypto-momentum-detector/actions/workflows/ci.yml)
 [![Python Version](https://img.shields.io/pypi/pyversions/crypto-momentum-detector.svg?style=for-the-badge&logo=python&logoColor=white&color=blue)](https://pypi.org/project/crypto-momentum-detector/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Issues](https://img.shields.io/github/issues/PelleNybe/crypto-momentum-detector.svg?style=for-the-badge&logo=github&color=red)](https://github.com/PelleNybe/crypto-momentum-detector/issues)
@@ -91,16 +91,16 @@ Whether you're a day trader hunting for quick setups or a quant researching stra
 ## System Screenshots
 
 ### Streamlit UI Dashboard
-[INSERT LATEST GUI SCREENSHOT HERE]
+![Streamlit UI Dashboard](docs/assets/ui_default.svg)
 
 ### Backtest & Equity Curve Analysis
-[INSERT LATEST GUI SCREENSHOT HERE]
+![Backtest & Equity Curve Analysis](docs/assets/ui_backtest.svg)
 
 ### Multi-Timeframe (MTF) View
-[INSERT LATEST GUI SCREENSHOT HERE]
+![Multi-Timeframe (MTF) View](docs/assets/ui_mtf.svg)
 
 ### Multiple Assets Portfolio View
-[INSERT LATEST GUI SCREENSHOT HERE]
+![Multiple Assets Portfolio View](docs/assets/ui_multiple.svg)
 
 ---
 
@@ -110,7 +110,7 @@ Whether you're a day trader hunting for quick setups or a quant researching stra
 
 ##  Installation
 
-Get up and running in less than 2 minutes! Ensure you have **Python 3.8+** installed.
+Get up and running in less than 2 minutes! Ensure you have **Python 3.11+** installed.
 
 1.  **Clone the repository:**
     ```bash
@@ -123,10 +123,10 @@ Get up and running in less than 2 minutes! Ensure you have **Python 3.8+** insta
     pip install -r requirements.txt
     ```
 
-*(Optional but highly recommended): Install caching engines for blazing fast subsequent runs:*
-```bash
-pip install pyarrow fastparquet
-```
+3.  **Install development and testing dependencies (optional, for running tests and linters):**
+    ```bash
+    pip install -r requirements-dev.txt
+    ```
 
 ---
 

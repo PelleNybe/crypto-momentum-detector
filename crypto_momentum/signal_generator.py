@@ -62,7 +62,6 @@ class SignalGenerator:
         macd = df["MACD"]
         macd_signal = df["MACD_Signal"]
         close = df["Close"]
-        sma_20 = df["SMA_20"]
         ema_50 = df["EMA_50"]
         ema_20 = df["EMA_20"]
         bb_low = df["BB_Low"]
@@ -77,8 +76,8 @@ class SignalGenerator:
             ichimoku_bearish = pd.Series(True, index=df.index)
 
         if "HTF_Trend" in df.columns and self.use_mtf:
-            htf_bullish = df["HTF_Trend"] == True
-            htf_bearish = df["HTF_Trend"] == False
+            htf_bullish = df["HTF_Trend"].eq(True)
+            htf_bearish = df["HTF_Trend"].eq(False)
         else:
             htf_bullish = pd.Series(True, index=df.index)
             htf_bearish = pd.Series(True, index=df.index)

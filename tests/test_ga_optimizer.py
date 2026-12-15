@@ -1,7 +1,6 @@
 import pytest
 import pandas as pd
 import numpy as np
-from unittest.mock import patch, MagicMock
 from crypto_momentum.ga_optimizer import GeneticOptimizer
 
 

@@ -1,28 +1,25 @@
-import yfinance as yf
-
-yf.set_tz_cache_location(".yfinance_tz_cache")
-
-import streamlit as st
-import pandas as pd
-from datetime import datetime
+import concurrent.futures
 from concurrent.futures import ThreadPoolExecutor
 import math
-import plotly.graph_objects as go
+import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-import numpy as np
+import streamlit as st
+import yfinance as yf
 
 # Adjust imports to correctly path to module
+from crypto_momentum.backtester import Backtester
 from crypto_momentum.data_fetcher import DataFetcher
 from crypto_momentum.indicators import MomentumIndicators
 from crypto_momentum.signal_generator import SignalGenerator
-from crypto_momentum.backtester import Backtester
-from crypto_momentum.optimizer import WalkForwardOptimizer
+
+yf.set_tz_cache_location(".yfinance_tz_cache")
 
 # --- CUSTOM CSS FOR "DEEP TECH / CYBERPUNK" AESTHETIC ---
 st.set_page_config(
     page_title="NeonPulse | Crypto AI Momentum",
-    page_icon="",
+    page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -189,45 +186,6 @@ with st.sidebar:
         value=False,
         help="Run dynamic rolling optimization on out-of-sample data.",
     )
-
-    with st.expander(" Signal Config"):
-        rsi_buy_min = st.slider("RSI Buy Min", 10, 50, 40)
-        rsi_buy_max = st.slider("RSI Buy Max", 50, 90, 70)
-        rsi_sell_min = st.slider("RSI Sell Min", 10, 50, 30)
-        rsi_sell_max = st.slider("RSI Sell Max", 50, 90, 60)
-        atr_sl_mult = st.number_input(
-            "ATR SL Multiplier", min_value=0.5, max_value=5.0, value=1.5, step=0.1
-        )
-        atr_tp_mult = st.number_input(
-            "ATR TP Multiplier", min_value=1.0, max_value=10.0, value=3.0, step=0.1
-        )
-
-    with st.expander(" Backtest Config"):
-        initial_balance = st.number_input(
-            "Initial Balance ($)",
-            min_value=100.0,
-            max_value=1000000.0,
-            value=10000.0,
-            step=100.0,
-        )
-        risk_per_trade = (
-            st.number_input(
-                "Risk per Trade (%)", min_value=0.1, max_value=10.0, value=2.0, step=0.1
-            )
-            / 100.0
-        )
-        fee_rate = (
-            st.number_input(
-                "Fee Rate (%)", min_value=0.0, max_value=1.0, value=0.1, step=0.01
-            )
-            / 100.0
-        )
-        slippage = (
-            st.number_input(
-                "Slippage (%)", min_value=0.0, max_value=1.0, value=0.05, step=0.01
-            )
-            / 100.0
-        )
 
     with st.expander("🔧 Signal Config"):
         rsi_buy_min = st.slider("RSI Buy Min", 10, 50, 40)
@@ -418,9 +376,10 @@ if analyze_button:
 
     # Execute Concurrently
     # UX OPTIMIZATION: Wrap the entire execution block in a clear spinner
-    with st.spinner(
-        "Analyzing market data across multiple dimensions..."
-    ), ThreadPoolExecutor(max_workers=min(10, total_tickers)) as executor:
+    with (
+        st.spinner("Analyzing market data across multiple dimensions..."),
+        ThreadPoolExecutor(max_workers=min(10, total_tickers)) as executor,
+    ):
         futures = {
             executor.submit(
                 process_ticker_cached,
@@ -446,23 +405,26 @@ if analyze_button:
         }
         completed = 0
         for future in concurrent.futures.as_completed(futures):
+            completed_ticker = futures[future]
             res = future.result()
             if "error" not in res:
                 successful_results.append(res)
             completed += 1
-            progress_bar.progress(completed / total_tickers, text=f"Scanning {t}...")
+            progress_bar.progress(
+                completed / total_tickers, text=f"Scanning {completed_ticker}..."
+            )
             status_text.text(f"Scanning the matrix... {completed}/{total_tickers}")
 
     progress_bar.empty()
     status_text.empty()
 
     if not successful_results:
-        st.toast(" Scanning Failed!", icon="")
+        st.toast(" Scanning Failed!", icon="❌")
         st.error(" System Failure: Could not establish connection to market data.")
         st.stop()
 
     execution_time = time.time() - start_time
-    st.toast(f" Analysis complete in {execution_time:.2f}s!", icon="")
+    st.toast(f" Analysis complete in {execution_time:.2f}s!", icon="✅")
 
     # Portfolio Summary
     st.header(" AI Terminal Summary")
@@ -511,7 +473,6 @@ if analyze_button:
 
     # Detailed Charts
     st.header("📈 Deep Tech Chart Analysis")
-    st.header(" Deep Tech Chart Analysis")
 
     # Create tabs for each ticker
     ticker_names = [r["ticker"] for r in successful_results]

@@ -18,12 +18,13 @@ This section guides you through submitting an enhancement suggestion.
 * Fork the repo and create your branch from `main`.
 * If you've added code that should be tested, add tests.
 * Ensure the test suite passes (`python -m pytest tests/`).
+* Ensure formatting and lint checks pass (`black --check .` and `ruff check .`).
 * Issue that pull request!
 
 ## Development Setup
 1. Clone the repo
-2. Create a virtual environment: `python -m venv venv`
-3. Activate the environment: `source venv/bin/activate`
-4. Install requirements: `pip install -r requirements.txt`
+2. Create a virtual environment: `python -m venv .venv`
+3. Activate the environment: `source .venv/bin/activate`
+4. Install development requirements: `pip install -r requirements-dev.txt`
 
 By contributing to this project, you agree that your contributions will be licensed under its MIT License.

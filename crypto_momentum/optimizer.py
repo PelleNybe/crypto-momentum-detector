@@ -7,7 +7,6 @@ import itertools
 
 from crypto_momentum.signal_generator import SignalGenerator
 from crypto_momentum.backtester import Backtester
-from crypto_momentum.indicators import MomentumIndicators
 
 logger = logging.getLogger(__name__)
 

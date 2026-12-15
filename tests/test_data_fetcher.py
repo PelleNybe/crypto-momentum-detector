@@ -1,4 +1,3 @@
-import pytest
 from unittest.mock import patch, MagicMock
 import pandas as pd
 from crypto_momentum.data_fetcher import DataFetcher
