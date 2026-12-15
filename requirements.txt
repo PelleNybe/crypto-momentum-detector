@@ -7,4 +7,4 @@ rich>=14.0.0
 streamlit>=1.40.0
 plotly>=7.2.0
 scikit-learn>=1.6.0
-pyarrow>=18.0.0
+pyarrow>=26.0.1
